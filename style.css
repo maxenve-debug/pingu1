@@ -82,6 +82,19 @@ body {
 }
 .title img { display: block; width: 100%; height: auto; }
 
+.title2 {
+  position: absolute;
+  right: 20%;
+  top: 46%;
+  width: min(48vw, 680px);
+  min-width: 300px;
+  /* zoom out (toward the viewer) and vanish */
+  transform: translate(-50%, -50%) scale(calc(1 + var(--out) * 6));
+  opacity: max(0, calc(1 - var(--out) * 1.1));
+  will-change: transform, opacity;
+}
+.title2 img { display: block; width: 100%; height: auto; }
+
 /* every decoration patch */
 .patch {
   position: absolute;
