@@ -84,7 +84,7 @@ body {
 
 .title2 {
   position: absolute;
-  right: 30%;
+  left: 70%;
   top: 46%;
   width: min(48vw, 680px);
   min-width: 300px;
