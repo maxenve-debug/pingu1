@@ -73,8 +73,8 @@ body {
   position: absolute;
   left: 30%;
   top: 46%;
-  width: min(48vw, 680px);
-  min-width: 300px;
+  width: min(45vw, 670px);
+  min-width: 290px;
   /* zoom out (toward the viewer) and vanish */
   transform: translate(-50%, -50%) scale(calc(1 + var(--out) * 6));
   opacity: max(0, calc(1 - var(--out) * 1.1));
@@ -86,8 +86,8 @@ body {
   position: absolute;
   left: 70%;
   top: 46%;
-  width: min(48vw, 680px);
-  min-width: 300px;
+  width: min(45vw, 670px);
+  min-width: 280px;
   /* zoom out (toward the viewer) and vanish */
   transform: translate(-50%, -50%) scale(calc(1 + var(--out) * 6));
   opacity: max(0, calc(1 - var(--out) * 1.1));
