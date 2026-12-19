@@ -71,7 +71,7 @@ body {
    =========================================================== */
 .title {
   position: absolute;
-  left: 50%;
+  left: 20%;
   top: 46%;
   width: min(48vw, 680px);
   min-width: 300px;
