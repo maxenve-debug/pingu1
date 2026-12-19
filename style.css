@@ -49,7 +49,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: #1b2347 url("img/denim.jpg") center / cover;
+  background: #0a090b url("img/denim.jpg") center / cover;
 }
 
 /* ---------- shared fixed stage layers ---------- */
