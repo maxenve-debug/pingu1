@@ -71,7 +71,7 @@ body {
    =========================================================== */
 .title {
   position: absolute;
-  left: 20%;
+  left: 30%;
   top: 46%;
   width: min(48vw, 680px);
   min-width: 300px;
@@ -84,7 +84,7 @@ body {
 
 .title2 {
   position: absolute;
-  right: 20%;
+  right: 30%;
   top: 46%;
   width: min(48vw, 680px);
   min-width: 300px;
@@ -183,7 +183,7 @@ body {
   border: 0;
   outline: 0;
   padding: 0 14px;
-  font: 500 1.15rem var(--font);
+  font: 500 1rem var(--font);
   color: #1b2d44;
   background: #fff;
 }
