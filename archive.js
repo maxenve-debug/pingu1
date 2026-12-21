@@ -428,9 +428,13 @@ async function fetchResults(q, signal) {
     const n = q.toLowerCase();
     return DEMO_TITLES.filter(d => d.t.toLowerCase().includes(n)).slice(0, CONFIG.maxResults);
   }
-  const data = await tmdb('/search/multi', { query: q, include_adult: 'false', page: '1' }, signal);
-  return (data.results || [])
-    .filter(r => (r.media_type === 'movie' || r.media_type === 'tv') && (r.title || r.name))
+  const get = p => tmdb('/search/multi', { query: q, include_adult: 'false', page: String(p) }, signal);
+  const first = get(1), rest = [];
+  for (let p = 2; p <= CONFIG.tmdbPages; p++) rest.push(get(p).catch(err => { if (err.name === 'AbortError') throw err; return null; }));   // later pages are a bonus
+  const pages = [await first, ...(await Promise.all(rest))].filter(Boolean);
+  const seen = new Set();
+  return pages.flatMap(d => d.results || [])
+    .filter(r => (r.media_type === 'movie' || r.media_type === 'tv') && (r.title || r.name) && !seen.has(r.media_type + r.id) && seen.add(r.media_type + r.id))
     .map(r => ({ k: `${r.media_type}:${r.id}`, t: r.title || r.name, y: (r.release_date || r.first_air_date || '').slice(0, 4), m: r.media_type, poster: r.poster_path, l: r.original_language || '' }))
     .sort((a, b) => !!b.poster - !!a.poster)                       // titles with posters first (stable)
     .slice(0, CONFIG.maxResults);
