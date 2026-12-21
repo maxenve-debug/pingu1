@@ -29,7 +29,8 @@ const CONFIG = {
   proxy:   '',                                  // optional: e.g. '/api/tmdb' (your own proxy, no key needed here)
   imageBase: 'https://image.tmdb.org/t/p/w342', // poster size
   perPage: 3,                                   // tickets shown at once (matches the 3 slots)
-  maxResults: 18,                               // 6 pages of 3 (section 3)
+  maxResults: 60,                               // most tickets kept per search (20 pages of 3, section 3)
+  tmdbPages: 4,                                 // TMDB result pages fetched per search (20 each, people are dropped)
   live: 60,                                     // newest tickets kept as fully drawn slips
   storageKey: 'cut.archive.v1',
 };
